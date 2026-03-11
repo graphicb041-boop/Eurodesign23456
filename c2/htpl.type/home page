@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EURO COLLECTION - Manufacturers & Exporters of Indian Handicrafts</title>
+    <style>
+        /* --- Google Fonts --- */
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Lato:wght@300;400;700&display=swap');
+
+        /* --- CSS Variables (Color Palette & Fonts) --- */
+        :root {
+            --primary-color: #2c3e50; /* Dark Slate Blue */
+            --secondary-color: #c09f58; /* Muted Gold/Brass */
+            --background-color: #fdfdfd; /* Off-White */
+            --text-color: #34495e; /* Wet Asphalt */
+            --light-gray: #ecf0f1; /* Light Gray for backgrounds */
+            
+            --font-headings: 'Cormorant Garamond', serif;
+            --font-body: 'Lato', sans-serif;
+        }
+
+        /* --- General Styles & Reset --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-color);
+            background-color: var(--background-color);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-headings);
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.5rem; margin-bottom: 1.5rem; }
+        h3 { font-size: 1.5rem; color: var(--secondary-color); }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 0;
+        }
+
+        section {
+            text-align: center;
+        }
+
+        section:nth-child(even) {
+            background-color: var(--light-gray);
+        }
+
+        /* --- Header & Navigation --- */
+        .main-header {
+            background: #ffffff;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: var(--font-headings);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .main-nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+
+        .main-nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1534349762230-e0887830dfaa?q=80&w=2070'); /* Placeholder Image */
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 8rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .cta-button {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 700;
+            transition: background-color 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #a88944;
+        }
+
+        /* --- About Us Section --- */
+        #about p {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+            line-height: 1.8;
+        }
+
+        /* --- Products Section --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .product-card h4 {
+            padding: 1rem;
+            font-family: var(--font-body);
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* --- Infrastructure & Capacity Section --- */
+        .infra-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        .infra-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .infra-item h4 {
+            color: var(--primary-color);
+            font-family: var(--font-body);
+        }
+        .capacity-banner {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem;
+            margin: 3rem auto;
+            border-radius: 8px;
+            max-width: 900px;
+        }
+        .capacity-banner h3 { color: var(--secondary-color); }
+
+        /* --- Clients Section --- */
+        .client-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+        .client-logos span {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #7f8c8d;
+        }
+        
+        /* --- Contact & Footer Section --- */
+        #contact {
+            background-color: var(--primary-color);
+            color: var(--light-gray);
+        }
+        #contact h2, #contact p {
+            color: white;
+        }
+        .contact-details {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+            gap: 2rem;
+            text-align: left;
+        }
+        .contact-info, .business-guidelines {
+            flex-basis: 45%;
+            min-width: 300px;
+        }
+        .contact-info h3, .business-guidelines h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        .contact-info ul, .business-guidelines ul {
+            list-style: none;
+        }
+        .contact-info li, .business-guidelines li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer {
+            background-color: #212f3d;
+            color: var(--light-gray);
+            text-align: center;
+            padding: 1.5rem 0;
+            font-size: 0.9rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="main-header">
+        <a href="#hero" class="logo">EURO COLLECTION</a>
+        <nav class="main-nav">
+            <a href="#about">About Us</a>
+            <a href="#products">Products</a>
+            <a href="#process">Our Process</a>
+            <a href="#clients">Clients</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <h1>Timeless Artistry, Modern Living</h1>
+            <p>Finely handcrafted home décor products from India, blending heritage with contemporary design for homes around the world.</p>
+            <a href="#products" class="cta-button">Explore Our Collections</a>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about">
+            <div class="container">
+                <h2>About EURO COLLECTION</h2>
+                <p>
+                    At EURO COLLECTION, we specialize in exporting finely handcrafted home décor products that blend timeless artistry with modern living. Our curated collections feature a diverse range of materials — from elegant brass, glass, iron and aluminium to natural wood, rattan, and ceramic — each crafted with precision and passion by skilled artisans.
+                    <br><br>
+                    Rooted in tradition yet inspired by global trends, our products reflect the richness of heritage and the finesse of contemporary design. Whether it’s a statement brass centerpiece, minimalist ceramics, or intricately woven rattan furniture, every piece we export tells a story of craftsmanship, culture, and creativity. With a commitment to quality, sustainability, and ethical sourcing, we partner with international retailers, designers, and wholesalers to bring handcrafted elegance to homes around the world.
+                </p>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products">
+            <div class="container">
+                <h2>Our Products</h2>
+                <div class="product-grid">
+                    <!-- Replace these with your actual product images -->
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1618220252344-88b9a1893d3a?q=80&w=1974" alt="Home Decor Product">
+                        <h4>HOME DECOR</h4>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1540932239986-30128078f3c5?q=80&w=1974" alt="Lighting Product">
+                        <h4>LIGHTING</h4>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?q=80&w=1968" alt="Kitchenware Product">
+                        <h4>KITCHENWARE</h4>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1622712259842-a047e23c45e8?q=80&w=1974" alt="Tableware Product">
+                        <h4>TABLE WARE</h4>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?q=80&w=1964" alt="Furniture Product">
+                        <h4>FURNITURE</h4>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1599453727898-5a21a4a14533?q=80&w=1974" alt="Other Handicrafts">
+                        <h4>AND MORE...</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Manufacturing Process & Capacity Section -->
+        <section id="process">
+            <div class="container">
+                <h2>Manufacturing & Infrastructure</h2>
+                <p>Our state-of-the-art facility ensures quality at every step of the creation process.</p>
+                <div class="capacity-banner">
+                    <h3>Daily Production Capacity: 4,000 to 5,000 Units</h3>
+                    <p style="color: var(--light-gray);">Scalable output to meet client demands, depending on product type and specifications.</p>
+                </div>
+                <div class="infra-grid">
+                    <div class="infra-item"><h4>POLISHING UNIT</h4></div>
+                    <div class="infra-item"><h4>SURFACE FINISHING</h4></div>
+                    <div class="infra-item"><h4>NICKEL & SILVER PLATING</h4></div>
+                    <div class="infra-item"><h4>COLOUR FINISHING</h4></div>
+                    <div class="infra-item"><h4>POWDER COATING</h4></div>
+                    <div class="infra-item"><h4>SOLDERING</h4></div>
+                    <div class="infra-item"><h4>QUALITY CHECKPOINT</h4></div>
+                    <div class="infra-item"><h4>PACKING HALL</h4></div>
+                    <div class="infra-item"><h4>WAREHOUSE</h4></div>
+                </div>
+                 <div class="capacity-banner" style="margin-top: 3rem; background-color: #eafaf1; border: 1px solid #2ecc71;">
+                    <h3 style="color: #27ae60;">Ethical Compliance & Certification</h3>
+                    <p style="color: var(--text-color);">We are proud to be a SEDEX-registered and SMETA 4-Pillar audited company, committed to ethical and sustainable sourcing.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Major Clients Section -->
+        <section id="clients">
+            <div class="container">
+                <h2>Our Global Reach</h2>
+                <p>We are trusted by partners in major markets across the globe.</p>
+                <div class="client-logos">
+                    <span>USA</span>
+                    <span>U.K.</span>
+                    <span>GERMANY</span>
+                    <span>NETHERLANDS</span>
+                    <span>CHINA</span>
+                    <span>GULF REGION</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact & Business Guidelines Section -->
+        <section id="contact">
+            <div class="container">
+                <h2>Get In Touch</h2>
+                <p>Partner with us to bring handcrafted elegance to homes around the world.</p>
+                <div class="contact-details">
+                    <div class="contact-info">
+                        <h3>Contact Information</h3>
+                        <ul>
+                            <li><strong>Email:</strong> ahmarltf@gmail.com</li>
+                            <li><strong>Email:</strong> info@eurocollecton.in</li>
+                            <li><strong>Phone/WhatsApp:</strong> +91 98370 32660</li>
+                            <li><strong>Address:</strong> Aaisha Masjid Street, Johar Garden Near Transport Nagar, Sambhal Road, Moradabad-244001, India</li>
+                        </ul>
+                    </div>
+                    <div class="business-guidelines">
+                        <h3>General Business Guidelines</h3>
+                        <ul>
+                            <li>30% advance payment on Proforma Invoice confirmation.</li>
+                            <li>70% remaining payment upon Bill of Lading release.</li>
+                            <li>Delivery within 90 days from PI confirmation.</li>
+                            <li>Shipping as per FOB Incoterms.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 EURO COLLECTION. All Rights Reserved. Manufacturers & Exporters of Indian Handicrafts.</p>
+    </footer>
+
+</body>
+</html>
